@@ -16,12 +16,20 @@
             "polyfills": ["zone.js"],
             "outputPath": "dist/lab",
             "tsConfig": "tsconfig.json",
-            "styles": ["src/styles.css"]
+            "styles": ["src/styles.css"],
+            "loader": { ".csv": "text" }
           },
           "configurations": {
             "production": {
               "outputHashing": "all",
               "budgets": [{ "type": "initial", "maximumWarning": "600kB", "maximumError": "1MB" }]
+            },
+            "initial": {
+              "fileReplacements": [{
+                "replace": "src/app/features/images/images.route.ts",
+                "with": "src/app/features/images/images.initial.ts"
+              }],
+              "budgets": [{ "type": "initial", "maximumError": "6MB" }]
             },
             "development": { "optimization": false, "sourceMap": true, "extractLicenses": false }
           },
@@ -29,7 +37,10 @@
         },
         "serve": {
           "builder": "@angular-devkit/build-angular:dev-server",
-          "options": { "buildTarget": "lab:build:development", "proxyConfig": "proxy.conf.json", "host": "127.0.0.1", "port": 4217 }
+          "options": { "buildTarget": "lab:build:development", "proxyConfig": "proxy.conf.json", "host": "127.0.0.1", "port": 4217 },
+          "configurations": {
+            "initial": { "buildTarget": "lab:build:development,initial" }
+          }
         }
       }
     }

@@ -1,5 +1,6 @@
 import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { RouterLink } from '@angular/router';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { finalize, timeout } from 'rxjs';
 import { Session } from '../../core/session';
@@ -7,7 +8,7 @@ import { LabApi } from '../../core/lab-api';
 import { BrandComponent } from '../../shared/brand.component';
 
 @Component({
-  standalone: true, imports: [ReactiveFormsModule, BrandComponent],
+  standalone: true, imports: [ReactiveFormsModule, BrandComponent, RouterLink],
   template: `
     <main class="login">
       <form class="panel login-box" [formGroup]="form" (ngSubmit)="submit()">
@@ -19,6 +20,7 @@ import { BrandComponent } from '../../shared/brand.component';
         @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
         <button class="primary" [disabled]="form.invalid || busy()">{{ busy() ? 'Signing in…' : 'Sign in' }}</button>
         <button type="button" class="secondary" [disabled]="busy()" (click)="demo()">Use demo account</button>
+        <a class="secondary" routerLink="/images">Browse public images →</a>
       </form>
     </main>`
 })
