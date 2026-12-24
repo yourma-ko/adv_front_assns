@@ -20,6 +20,7 @@ import { BrandComponent } from './shared/brand.component';
           }
         </a>
         <a routerLink="/recommendations" routerLinkActive="active" ariaCurrentWhenActive="page">Recommendations</a>
+        <a routerLink="/images">Images</a>
       </nav>
       <a routerLink="/profile" class="profile-link" routerLinkActive="active" aria-label="Profile">
         <span class="avatar">{{ session.user()?.displayName?.charAt(0)?.toUpperCase() }}</span>

@@ -1,0 +1,57 @@
+@let grid = view();
+<header><div class="wrap top">
+  <a routerLink="/login"><lab-brand /></a>
+  <a class="link" routerLink="/login">Return to workspace →</a>
+</div></header>
+<main class="wrap" [style.--row-height]="height + 'px'">
+  <div class="heading">
+    <div>
+      <h1>Image metadata</h1>
+      <p>BBBC021 · Human MCF-7 cells · Fluorescence microscopy</p>
+    </div>
+    <span class="count" role="status">{{ grid.total.toLocaleString('en-US') }} of {{ size.toLocaleString('en-US') }} records</span>
+  </div>
+  <section class="panel" aria-label="Image catalogue">
+    <div class="controls">
+      <label>Search
+        <input #search type="search" placeholder="Compound, plate or well"
+          (input)="update(search.value, rep.value, sort.value)" />
+      </label>
+      <label>Replicate
+        <select #rep (change)="update(search.value, rep.value, sort.value)">
+          <option value="0">All replicates</option>
+          <option value="1">1</option><option value="2">2</option><option value="3">3</option>
+        </select>
+      </label>
+      <label>Sort by
+        <select #sort (change)="update(search.value, rep.value, sort.value)">
+          <option value="source">File order</option>
+          <option value="ascending">Concentration ↑</option><option value="descending">Concentration ↓</option>
+        </select>
+      </label>
+      <button class="secondary" type="button" (click)="search.value = ''; rep.value = '0'; sort.value = 'source'; update('', '0', 'source')">Reset</button>
+    </div>
+    <div class="viewport" #viewport [style.height.px]="viewportHeight" tabindex="0" aria-label="Scrollable records" role="region">
+      <table aria-label="BBBC021 image records" [attr.aria-rowcount]="grid.total + 1">
+        <colgroup><col style="width:11%"><col style="width:29%"><col style="width:18%">
+          <col style="width:11%"><col style="width:13%"><col style="width:18%"></colgroup>
+        <thead><tr><th>Record</th><th>Compound</th><th>Plate</th><th>Well</th><th>Replicate</th><th>Concentration</th></tr></thead>
+        <tbody>
+          @if (grid.above) { <tr aria-hidden="true"><td colspan="6" [style.height.px]="grid.above"></td></tr> }
+          @for (item of grid.rows; track item.id) {
+            <tr labImage [record]="item" [active]="selection()?.id === item.id" (pick)="selection.set($event)"
+              [attr.aria-rowindex]="grid.above / height + $index + 2"></tr>
+          } @empty {
+            <tr><td class="empty" colspan="6">No matches. Try a different compound, plate or well.</td></tr>
+          }
+          @if (grid.below) { <tr aria-hidden="true"><td colspan="6" [style.height.px]="grid.below"></td></tr> }
+        </tbody>
+      </table>
+    </div>
+    <div class="details" aria-live="polite">
+      @if (selection(); as selected) {
+        <strong>Record {{ selected.id }} · DAPI</strong> <code>{{ selected.file }}</code>
+      } @else { Choose a record number to inspect the DAPI filename. }
+    </div>
+  </section>
+</main>

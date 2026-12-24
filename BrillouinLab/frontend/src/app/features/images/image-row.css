@@ -1,0 +1,8 @@
+:host { font-size: .91rem; font-variant-numeric: tabular-nums; }
+:host(:hover) { background: #f5f8fd; }
+:host(:has([aria-pressed="true"])) { background: var(--soft); }
+td {
+  padding: 0 14px; height: var(--row-height); border-bottom: 1px solid #e7ecf3;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+button { min-height: 30px; min-width: 34px; text-align: left; }
