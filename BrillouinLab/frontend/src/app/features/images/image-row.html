@@ -1,0 +1,7 @@
+@let image = record();
+<td><button class="link" type="button" [attr.aria-pressed]="active()" (click)="pick.emit(image)">#{{ image.id }}</button></td>
+<td [title]="image.compound">{{ image.compound }}</td>
+<td>{{ image.plate }}</td>
+<td>{{ image.well }}</td>
+<td>{{ image.replicate }}</td>
+<td>{{ image.concentration }}</td>

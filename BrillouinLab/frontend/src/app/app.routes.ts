@@ -1,12 +1,14 @@
 import { inject } from '@angular/core';
 import { CanActivateFn, Router, Routes } from '@angular/router';
 import { Session } from './core/session';
+import { imagesRoute } from './features/images/images.route';
 import { ShellComponent } from './shell.component';
 
 const signedIn: CanActivateFn = () =>
   !!inject(Session).user() || inject(Router).createUrlTree(['/login']);
 
 export const routes: Routes = [
+  imagesRoute,
   {
     path: 'login',
     canActivate: [() => !inject(Session).user() || inject(Router).createUrlTree(['/overview'])],

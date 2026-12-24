@@ -18,5 +18,5 @@
   "angularCompilerOptions": {
     "strictTemplates": true, "strictInjectionParameters": true, "strictInputAccessModifiers": true
   },
-  "files": ["src/main.ts"]
+  "files": ["src/main.ts", "src/csv.d.ts"]
 }
